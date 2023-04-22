@@ -41,3 +41,11 @@ end
 ```
 
 Then given any model of ThCartesianCategory, we should be able to do lenses. Monoidal and regular composition of lenses should then be defined at the level of cartesian categories, using staged metaprogramming.
+
+More generally, my hope is that somehow we can make DSLs where the DSL syntax is still available while writing things that operate programmatically. This saves us from people having the strong tempatation to build objects in catlab by programmatically generating strings or Julia expressions, and then passing them into our macros using eval.
+
+And then also, my hope is that we can have "macros in our macros". I.e., macros which go from GAT syntax to GAT syntax, which would massively lower the barrier to entry for making little DSLs.
+
+## Syntax classes
+
+Across many different GAT macros, we reuse a bunch of common syntax. There's a principled way to do this in racket called "syntax classes", which would allow us to, say, abstract the idea of pattern matching a context. See: https://docs.racket-lang.org/syntax/Phases_and_Reusable_Syntax_Classes.html. This would make writing the matching for macros much easier.
